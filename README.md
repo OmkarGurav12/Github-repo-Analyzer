@@ -58,18 +58,31 @@ FIRECRAWL_API_KEY=your-firecrawl-key
 COMPOSIO_MCP_URL=http://localhost:8000/mcp
 ```
 
-### 3. Start MCP Servers
 
-**GitHub MCP:**
-```bash
-npx -y @modelcontextprotocol/server-github
+### 3. Setting Up Firecrawl MCP via Composio (Remote HTTP Endpoint)
+
+This section walks you through deploying a **persistent, remote Firecrawl MCP server** using Composio, and extracting its HTTP-stream URL for configuring your MCP client.
+
+#### Step 1: Create the Firecrawl MCP Server
+
+1. Go to the **Composio MCP Dashboard** (e.g., `mcp.composio.dev/firecrawl`).
+2. Click **“Add new MCP server”** or “Create Server”.
+3. Choose **Firecrawl** as the application.
+4. Enter your **Firecrawl API key** when prompted.
+5. Select the **available features** you'd like to enable.
+6. Complete the server creation process.
+7. Once created, **copy the generated server URL** (usually an HTTP-stream/SSE endpoint).
+
+#### Step 2: Configure Your `.env` or MCP Client
+
+Insert the obtained URL into your environment configuration:
+
+```env
+COMPOSIO_MCP_URL=https://mcp.composio.dev/composio/server/your-secret/mcp?include_composio_helper_actions=true
+
 ```
 
-**Firecrawl MCP (via Composio):**
-```bash
-pip install composio
-composio server start firecrawl --api-key $FIRECRAWL_API_KEY --port 8000
-```
+
 
 ### 4. Run the Application
 
@@ -79,10 +92,7 @@ streamlit run app.py
 ```
 Open http://localhost:8501
 
-**CLI Mode:**
-```bash
-python app.py --repo https://github.com/owner/repo
-```
+
 
 ## 🔧 Configuration
 
@@ -93,18 +103,6 @@ python app.py --repo https://github.com/owner/repo
 | OpenRouter | LLM access | https://openrouter.ai/keys |
 | GitHub | Repository access | https://github.com/settings/tokens |
 | Firecrawl | Web scraping | https://firecrawl.dev |
-
-### Environment Variables
-
-```env
-# Required
-OPENROUTER_API_KEY=your_key_here
-GITHUB_TOKEN=your_token_here
-
-# Optional (for enhanced features)
-FIRECRAWL_API_KEY=your_key_here
-COMPOSIO_MCP_URL=http://localhost:8000/mcp
-```
 
 ## 🚀 Usage Examples
 
