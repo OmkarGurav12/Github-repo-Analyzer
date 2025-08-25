@@ -1,4 +1,4 @@
-# 🔎 GitHub Repository Analyzer
+# 🔎 Mcp-Repo-Inspector
 
 An **AI-powered repository analyzer** built with **LangGraph**, **GitHub MCP tools**, **Firecrawl MCP server**, and **OpenRouter LLMs**.
 
@@ -16,7 +16,7 @@ This project analyzes GitHub repositories and provides comprehensive insights in
 ## 📂 Project Structure
 
 ```
-Github-repo-Analyzer/
+Mcp-Repo-Inspector/
 ├── analyzer/
 │   ├── github_composio.py    # Main analysis logic
 │   └── prompts.py            # LLM prompt templates
